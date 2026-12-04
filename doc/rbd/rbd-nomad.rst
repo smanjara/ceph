@@ -6,10 +6,9 @@ Like Kubernetes, Nomad can use Ceph Block Device. This is made possible by
 `ceph-csi`_, which allows you to dynamically provision RBD images or import
 existing RBD images.
 
-Every version of Nomad is compatible with `ceph-csi`_, but the reference
-version of Nomad that was used to generate the procedures and guidance in this
-document is Nomad v1.1.2, the latest version available at the time of the
-writing of the document.
+The reference version of Nomad that was used to generate the procedures and
+guidance in this document is Nomad v1.1.2, the latest version available at the
+time of the writing of the document.
 
 To use Ceph Block Devices with Nomad, you must install
 and configure ``ceph-csi`` within your Nomad environment. The following
@@ -347,9 +346,9 @@ Using Ceph Block Devices
 Create rbd image
 ----------------
 
-``ceph-csi`` requires the cephx credentials for communicating with the Ceph
+``ceph-csi`` requires the CephX credentials for communicating with the Ceph
 cluster. Generate a ``ceph-volume.hcl`` file similar to the example below,
-using the newly created nomad user id and cephx key::
+using the newly created nomad user ID and CephX key::
 
     id = "ceph-mysql"
     name = "ceph-mysql"
@@ -364,7 +363,7 @@ using the newly created nomad user id and cephx key::
     }
 
     secrets {
-      userID  = "admin"
+      userID  = "nomad"
       userKey = "AQAlh9Rgg2vrDxAARy25T7KHabs6iskSHpAEAQ=="
     }
 
@@ -372,6 +371,7 @@ using the newly created nomad user id and cephx key::
       clusterID = "b9127830-b0cc-4e34-aa47-9d1a2e9949a8"
       pool = "nomad"
       imageFeatures = "layering"
+      mkfsOptions = "-t ext4"
     }
 
 After the ``ceph-volume.hcl`` file has been generated, create the volume:

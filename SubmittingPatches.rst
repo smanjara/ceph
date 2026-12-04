@@ -81,6 +81,14 @@ following config options::
 Then just remember to use ``git commit -s``. Git will add the ``Signed-off-by``
 line automatically.
 
+AI Assistance Disclosure
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+If your contribution was produced with the assistance of an AI coding tool,
+your ``Signed-off-by`` also certifies that you have disclosed this. See
+:doc:`/dev/developer_guide/ai-coding-assistants` for the full policy,
+including the required ``Assisted-by`` attribution tag format.
+
 
 Separate your changes
 ---------------------
@@ -214,9 +222,9 @@ the following difference: the PR title describes the entire set of changes,
 while the `Commit title`_ describes only the changes in a particular commit. 
 
 If GitHub suggests a PR title based on a very long commit message it will split
-the result with an elipsis (...) and fold the remainder into the PR description.
+the result with an ellipsis (...) and fold the remainder into the PR description.
 In such a case, please edit the title to be more concise and the description to
-remove the elipsis.
+remove the ellipsis.
 
 Keep in mind that the PR titles feed directly into the script that generates
 release notes and it is tedious to clean up non-conformant PR titles at release
