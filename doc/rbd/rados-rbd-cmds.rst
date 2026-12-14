@@ -4,7 +4,7 @@
 
 .. index:: Ceph Block Device; image management
 
-The ``rbd`` command enables you to create, list, introspect and remove block
+The ``rbd`` command enables you to create, list, inspect and remove block
 device images. You can also use it to clone images, create snapshots,
 rollback an image to a snapshot, view a snapshot, etc. For details on using
 the ``rbd`` command, see `RBD – Manage RADOS Block Device (RBD) Images`_ for
@@ -16,7 +16,7 @@ details.
 Create a Block Device Pool
 ==========================
 
-#. Use the ``ceph`` tool to `create a pool`_.
+#. Use the ``ceph`` tool to :ref:`create a pool <createpool>`.
 
 #. Use the ``rbd`` tool to initialize the pool for use by RBD:
 
@@ -33,14 +33,15 @@ Create a Block Device User
 
 Unless otherwise specified, the ``rbd`` command uses the Ceph user ID ``admin``
 to access the Ceph cluster. The ``admin`` Ceph user ID allows full
-administrative access to the cluster. We recommend that you acess the Ceph
+administrative access to the cluster. We recommend that you access the Ceph
 cluster with a Ceph user ID that has fewer permissions than the ``admin`` Ceph
 user ID does. We call this non-``admin`` Ceph user ID a "block device user" or
-"Ceph user".
+"CephX user".
 
-To `create a Ceph user`_, use the ``ceph auth get-or-create`` command to
-specify the Ceph user ID name, monitor caps (capabilities), and OSD caps
-(capabilities):
+To :ref:`create a CephX user <rados_ops_adding_a_user>`,
+use the ``ceph auth get-or-create`` command to
+specify the Ceph user ID name, Monitor caps (capabilities), OSD caps, and
+Manager caps:
 
 .. prompt:: bash $
 
@@ -52,13 +53,13 @@ following command:
 
 .. prompt:: bash $
 
-   ceph auth get-or-create client.qemu mon 'profile rbd' osd 'profile rbd pool=vms, profile rbd-read-only pool=images' mgr 'profile rbd pool=images'
+   ceph auth get-or-create client.qemu mon 'profile rbd' osd 'profile rbd pool=vms, profile rbd-read-only pool=images' mgr 'profile rbd pool=vms, profile rbd-read-only pool=images'
 
 The output from the ``ceph auth get-or-create`` command is the keyring for the
 specified Ceph user ID, which can be written to
 ``/etc/ceph/ceph.client.{ID}.keyring``.
 
-.. note:: Specify the Ceph user ID by providing the ``--id {id} argument when
+.. note:: Specify the Ceph user ID by providing the ``--id {id}`` argument when
    using the ``rbd`` command. This argument is optional. 
 
 Creating a Block Device Image
@@ -99,7 +100,7 @@ To list block devices in the ``rbd`` pool, run the following command:
 
    rbd ls
 
-.. note:: ``rbd`` is the default pool name, and ``rbd ls`` lists the commands
+.. note:: ``rbd`` is the default pool name, and ``rbd ls`` lists the images
    in the default pool.
 
 To list block devices in a particular pool, run the following command, but
@@ -139,7 +140,7 @@ Retrieving Image Information
 ============================
 
 To retrieve information from a particular image, run the following command, but
-replace ``{image-name}`` with the name for the image:
+replace ``{image-name}`` with the name of the image:
 
 .. prompt:: bash $
 
@@ -189,9 +190,12 @@ Increasing the Size of a Block Device Image
 Decreasing the Size of a Block Device Image
 -------------------------------------------
 
+.. warning:: Shrinking an image discards all data beyond the new size. If the
+   image holds a file system, shrink the file system first.
+
 .. prompt:: bash $
 
-   rbd resize --size 2048 foo --allow-shrink
+   rbd resize --size 1024 foo --allow-shrink
 
 
 Removing a Block Device Image
@@ -250,13 +254,13 @@ Removing a Deferred Block Device from a Pool
 --------------------------------------------
 
 To remove a deferred block device from a pool, run the following command but
-replace ``{image-}`` with the ID of the image to be removed, and replace
+replace ``{image-id}`` with the ID of the image to be removed, and replace
 ``{pool-name}`` with the name of the pool from which the image is to be
 removed:
 
 .. prompt:: bash $
 
-   rbd trash rm {pool-name}/{image-}
+   rbd trash rm {pool-name}/{image-id}
 
 For example:
 
@@ -320,7 +324,5 @@ For example:
    rbd trash restore swimmingpool/2bf4474b0dc51 --image new-name
 
 
-.. _create a pool: ../../rados/operations/pools/#create-a-pool
 .. _Storage Pools: ../../rados/operations/pools
 .. _RBD – Manage RADOS Block Device (RBD) Images: ../../man/8/rbd/
-.. _create a Ceph user: ../../rados/operations/user-management#add-a-user
